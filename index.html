@@ -1,0 +1,289 @@
+<!--
+Single-file landing page for "Greenway Recycling" — Sustainable Waste Management
+Save this file as `greenway_recycling.html` and open in a browser.
+-->
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Greenway Recycling — Sustainable Waste Management</title>
+  <meta name="description" content="Greenway Recycling: sustainable, local, tech-enabled waste management and recycling solutions for communities and businesses." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --brand:#0b6b3a; /* deep green */
+      --accent:#60c78a; /* lighter green */
+      --muted:#6b7280;
+      --bg:#f7fbf6;
+      --card:#ffffff;
+      --glass: rgba(255,255,255,0.6);
+      --max-width:1100px;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; background:linear-gradient(180deg,var(--bg),#eef7ef);
+      color:#0f172a; -webkit-font-smoothing:antialiased;
+      line-height:1.5; display:flex; align-items:flex-start; justify-content:center; padding:32px 18px;
+    }
+    .container{width:100%; max-width:var(--max-width);}
+
+    header{display:flex; align-items:center; justify-content:space-between; gap:18px; margin-bottom:28px}
+    .logo{display:flex; align-items:center; gap:12px}
+    .logo .mark{width:46px; height:46px; border-radius:10px; display:grid; place-items:center; background:linear-gradient(135deg,var(--brand),var(--accent)); color:white; font-weight:700}
+    nav{display:flex; gap:18px; align-items:center}
+    a.btn{background:var(--brand); color:white; padding:10px 14px; border-radius:10px; text-decoration:none; font-weight:600}
+    .muted{color:var(--muted)}
+
+    /* Hero */
+    .hero{display:grid; grid-template-columns:1fr 420px; gap:28px; align-items:center; margin-bottom:36px}
+    @media (max-width:980px){.hero{grid-template-columns:1fr;}}
+    .hero-card{background:linear-gradient(180deg, white, rgba(255,255,255,0.9)); padding:28px; border-radius:16px; box-shadow:0 8px 30px rgba(11,107,58,0.08)}
+    .eyebrow{display:inline-block; background:rgba(6,95,45,0.08); color:var(--brand); padding:6px 10px; border-radius:999px; font-weight:600; margin-bottom:12px}
+    h1{font-size:clamp(26px,4vw,40px); margin:0 0 12px}
+    p.lead{margin:0 0 18px; color:var(--muted)}
+    .cta-row{display:flex; gap:12px}
+
+    /* Quick stats box */
+    .stats{display:flex; gap:12px; margin-top:16px}
+    .stat{background:var(--card); padding:14px; border-radius:12px; min-width:110px; text-align:center; box-shadow:0 6px 18px rgba(0,0,0,0.04)}
+    .stat .num{font-weight:700; font-size:18px}
+    .stat .lbl{font-size:13px; color:var(--muted)}
+
+    /* Services grid */
+    .services{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:28px 0}
+    @media (max-width:980px){.services{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:560px){.services{grid-template-columns:1fr}}
+    .card{background:var(--card); padding:18px; border-radius:12px; box-shadow:0 6px 20px rgba(12,24,24,0.03)}
+    .card h3{margin:6px 0 8px}
+    .card p{margin:0; color:var(--muted); font-size:14px}
+
+    /* How it works */
+    .steps{display:flex; gap:12px; margin:18px 0}
+    @media (max-width:720px){.steps{flex-direction:column}}
+    .step{flex:1; background:linear-gradient(90deg, rgba(96,199,138,0.06), rgba(11,107,58,0.02)); padding:16px; border-radius:10px}
+    .step h4{margin:6px 0}
+
+    /* Impact area */
+    .impact{display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:center}
+    @media (max-width:980px){.impact{grid-template-columns:1fr}}
+
+    /* Contact */
+    form{display:grid; gap:10px}
+    input,textarea,select{padding:10px 12px; border-radius:8px; border:1px solid #e6e9ed; font-size:14px}
+    button.primary{background:linear-gradient(90deg,var(--brand),var(--accent)); color:white; padding:10px 14px; border-radius:10px; border:none; font-weight:700}
+
+    /* Footer */
+    footer{margin-top:36px; color:var(--muted); display:flex; justify-content:space-between; gap:12px; align-items:center}
+    .slinks{display:flex; gap:12px}
+
+    /* Utilities */
+    .pill{display:inline-block; padding:6px 10px; border-radius:999px; border:1px dashed rgba(11,107,58,0.12); font-size:13px}
+    .center{text-align:center}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <div class="mark">GR</div>
+        <div>
+          <div style="font-weight:700">Greenway Recycling</div>
+          <div style="font-size:13px;color:var(--muted)">Sustainable waste management • Community-first</div>
+        </div>
+      </div>
+      <nav>
+        <a class="muted" href="#about">About</a>
+        <a class="muted" href="#services">Services</a>
+        <a class="muted" href="#impact">Impact</a>
+        <a class="muted" href="#contact">Contact</a>
+        <a class="btn" href="#contact">Get Started</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-card">
+          <span class="eyebrow">Launch Offer — Free pickup for first 30 days</span>
+          <h1>We make waste a resource — streamlined recycling for homes & businesses</h1>
+          <p class="lead">Greenway Recycling combines smart collection, local sorting hubs and circular partnerships to cut landfill, recover materials and create income for communities.</p>
+          <div class="cta-row">
+            <a class="btn" href="#contact">Schedule a Pickup</a>
+            <a class="muted" href="#services">Learn how we work →</a>
+          </div>
+
+          <div class="stats" aria-hidden="true">
+            <div class="stat"><div class="num">12k+</div><div class="lbl">kg diverted</div></div>
+            <div class="stat"><div class="num">320+</div><div class="lbl">pickups</div></div>
+            <div class="stat"><div class="num">48</div><div class="lbl">community partners</div></div>
+          </div>
+        </div>
+
+        <aside style="padding:18px; border-radius:16px; background:linear-gradient(180deg, rgba(11,107,58,0.06), rgba(96,199,138,0.03));">
+          <div style="font-weight:700; margin-bottom:8px">How it helps</div>
+          <ul style="margin:0; padding-left:18px; color:var(--muted)">
+            <li>Reduce landfill & emissions</li>
+            <li>Turn waste into sellable materials</li>
+            <li>Local jobs & community revenue</li>
+          </ul>
+
+          <div style="margin-top:16px; padding:12px; background:var(--card); border-radius:10px; box-shadow:0 6px 20px rgba(11,107,58,0.04)">
+            <div style="font-size:13px; color:var(--muted)">Pickup availability</div>
+            <div style="font-weight:700; font-size:20px">Mon — Sat • 7am — 6pm</div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="services">
+        <h2 style="margin:0 0 10px">Our services</h2>
+        <p class="muted" style="margin:0 0 18px">End-to-end solutions for households, offices and industrial partners.</p>
+        <div class="services">
+          <div class="card">
+            <div style="font-size:20px">♻️ Doorstep Pickup</div>
+            <h3>Scheduled & on-demand</h3>
+            <p>Easy booking, contactless pickup and smart routing to minimize fuel and time.</p>
+          </div>
+
+          <div class="card">
+            <div style="font-size:20px">🏭 Local Sorting Hubs</div>
+            <h3>Recover & prepare materials</h3>
+            <p>Small hubs that sort, clean and bundle materials for local buyers and artisans.</p>
+          </div>
+
+          <div class="card">
+            <div style="font-size:20px">📊 Analytics & Reporting</div>
+            <h3>Impact tracking</h3>
+            <p>Monthly diversion, CO₂ savings and revenue reports for partners and CSR use.</p>
+          </div>
+
+          <div class="card">
+            <div style="font-size:20px">🤝 Community Programs</div>
+            <h3>Incentives & jobs</h3>
+            <p>Pickup incentives, training programs and revenue share for local groups.</p>
+          </div>
+
+          <div class="card">
+            <div style="font-size:20px">🔁 Circular Partnerships</div>
+            <h3>Buy-back & reuse</h3>
+            <p>Connect with recyclers and manufacturers to create closed-loop supply chains.</p>
+          </div>
+
+          <div class="card">
+            <div style="font-size:20px">📦 Corporate Solutions</div>
+            <h3>Scale for business</h3>
+            <p>Waste audits, scheduled pickups and compliance-ready documentation for companies.</p>
+          </div>
+        </div>
+      </section>
+
+      <section style="margin-top:20px">
+        <h2 style="margin-bottom:8px">How it works</h2>
+        <div class="steps">
+          <div class="step card">
+            <strong>1. Book</strong>
+            <h4>Easy online booking or call</h4>
+            <p class="muted">Choose a time, enter materials, and our system plans the most efficient route.</p>
+          </div>
+          <div class="step card">
+            <strong>2. Pickup & sort</strong>
+            <h4>We collect & pre-sort</h4>
+            <p class="muted">Material is taken to local hubs for sorting and cleaning.</p>
+          </div>
+          <div class="step card">
+            <strong>3. Reuse & report</strong>
+            <h4>Materials recovered, revenue shared</h4>
+            <p class="muted">We sell materials to buyers and share impact and payments with partners.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="impact" class="impact" style="margin-top:18px">
+        <div class="card">
+          <h3>Our impact</h3>
+          <p class="muted">We measure the environmental and social benefits of every pickup. Below are typical monthly figures for a neighbourhood pilot.</p>
+          <ul style="margin-top:12px; color:var(--muted)">
+            <li>12,000 kg waste diverted</li>
+            <li>~7 tonnes CO₂e avoided</li>
+            <li>20 local collection jobs supported</li>
+          </ul>
+        </div>
+
+        <div class="card center">
+          <div style="font-size:40px; font-weight:800; color:var(--brand)">Ready to start?</div>
+          <p class="muted">Book a free pilot for your area. We'll handle logistics and run a one-month proof-of-impact.</p>
+          <a class="btn" href="#contact">Book Pilot</a>
+          <div style="margin-top:12px; font-size:13px" class="muted">No setup cost for qualifying communities</div>
+        </div>
+      </section>
+
+      <section id="contact" style="margin-top:22px">
+        <h2>Contact & bookings</h2>
+        <div style="display:grid; grid-template-columns:1fr 360px; gap:18px; margin-top:12px; align-items:start">
+          <div class="card">
+            <form onsubmit="event.preventDefault();handleSubmit();">
+              <label for="name">Name</label>
+              <input id="name" name="name" placeholder="Your full name" required />
+
+              <label for="phone">Phone</label>
+              <input id="phone" name="phone" placeholder="Mobile or WhatsApp" required />
+
+              <label for="type">Service type</label>
+              <select id="type" name="type">
+                <option>Household pickup</option>
+                <option>Office pickup</option>
+                <option>Community pilot</option>
+                <option>Corporate program</option>
+              </select>
+
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="4" placeholder="Materials, preferred dates, address or questions"></textarea>
+
+              <div style="display:flex; gap:8px; margin-top:10px">
+                <button class="primary" type="submit">Send request</button>
+                <button type="button" onclick="document.getElementById('name').value='';document.getElementById('phone').value='';document.getElementById('message').value='';" style="border-radius:10px;padding:10px 12px;background:transparent;border:1px solid #e6e9ed">Clear</button>
+              </div>
+              <div id="msg" style="margin-top:10px;color:var(--brand);font-weight:700;display:none"></div>
+            </form>
+          </div>
+
+          <aside class="card">
+            <div style="font-weight:700">Headquarters</div>
+            <div class="muted" style="margin-bottom:8px">City — Address line 1, Area</div>
+            <div style="font-weight:700">Email</div>
+            <div class="muted">hello@greenway.example</div>
+            <div style="margin-top:12px">
+              <div class="pill">Pickup: Mon—Sat</div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <footer>
+        <div class="muted">© <span id="year"></span> Greenway Recycling • Built for a circular future</div>
+        <div class="slinks">
+          <a class="muted" href="#">Privacy</a>
+          <a class="muted" href="#">Terms</a>
+          <a class="muted" href="#">Careers</a>
+        </div>
+      </footer>
+
+    </main>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    function handleSubmit(){
+      const msg = document.getElementById('msg');
+      msg.style.display = 'block';
+      msg.textContent = 'Thanks! Your request has been received. We will contact you shortly.';
+      // NOTE: This is a static demo. Replace with real form submission to your server or email API.
+      setTimeout(()=> msg.style.display='none',5000);
+    }
+  </script>
+</body>
+</html>
